@@ -11,7 +11,15 @@
 
   <meta name="theme-color" content="#f5eee5">
 
-  <title>Wedding Invitation</title>
+  <title>Somoshri weds Ankit | Wedding Invitation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond:wght@400;500&family=Italianno&family=Noto+Serif+Bengali:wght@400;500&family=Rouge+Script&display=swap"
+    rel="stylesheet"
+  >
 
   <link
     rel="preload"
@@ -21,19 +29,30 @@
   >
 
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/globals.css">
   <script src="js/script.js" defer></script>
 </head>
 
 <body>
   <main class="invitation" aria-label="Wedding invitation">
 
-    <!-- Scene 1 -->
+    <!-- Scene 1: Main Wedding Invitation -->
     <section
-      class="hero hero--image"
-      aria-label="Scene 1"
+      class="hero hero--image hero--opening hero--reveal"
+      aria-label="Wedding invitation for Somoshri and Ankit"
     >
       <div class="hero__background">
-        <h1>Lorem ipsum dolor sit amet</h1>
+        <div class="wedding-title">
+          <h1 class="wedding-title__bride">Somoshri</h1>
+
+          <p class="wedding-title__connector">weds</p>
+
+          <p class="wedding-title__groom">Ankit</p>
+
+          <p class="wedding-title__details">
+            09.03.2027 <span aria-hidden="true">|</span> Kolkata
+          </p>
+        </div>
       </div>
 
       <img
@@ -45,8 +64,9 @@
       >
     </section>
 
-    <!-- Scene 2: Video -->
-    <!-- <section
+    <!-- Scene 2: Video - Currently Disabled -->
+    <!--
+    <section
       class="hero hero--video"
       id="video-scene"
       aria-label="Scene 2"
@@ -68,15 +88,53 @@
       >
         <source src="assets/img/page2.mp4" type="video/mp4">
       </video>
-    </section> -->
+    </section>
+    -->
 
-    <!-- Scene 3 -->
+    <!-- Scene 3: Gaye Holud -->
     <section
-      class="hero hero--image"
-      aria-label="Scene 3"
+      class="hero hero--image hero--event hero--reveal"
+      aria-label="Gaye Holud ceremony"
     >
       <div class="hero__background">
-        <h1>Sed do eiusmod tempor</h1>
+        <div class="event-title">
+
+          <h3 class="event-title__heading" lang="bn">
+            <span class="event-title__heading-divider" aria-hidden="true">||</span>
+            গায়ে হলুদ
+            <span class="event-title__heading-divider" aria-hidden="true">||</span>
+          </h3>
+
+          <h3 class="event-title__subtitle" lang="en">
+            Haldi
+          </h3>
+
+          <div class="event-details">
+
+            <div class="event-details__item">
+              <p class="event-details__label">VENUE</p>
+              <a
+                class="event-details__value event-details__value-link"
+                href="https://maps.app.goo.gl/xr9Wr1bbw8cJAFgf9"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Vijay Manzil</a>
+            </div>
+
+            <div class="event-details__item">
+              <p class="event-details__label">TIME</p>
+              <p class="event-details__value">
+                11:00 AM – 12:00 PM
+              </p>
+            </div>
+
+            <div class="event-details__item">
+              <p class="event-details__label">THEME</p>
+              <p class="event-details__value">White</p>
+            </div>
+
+          </div>
+        </div>
       </div>
 
       <img
@@ -88,13 +146,50 @@
       >
     </section>
 
-    <!-- Scene 4 -->
+    <!-- Scene 4: Subho Porinoy - Wedding Ceremony -->
     <section
-      class="hero hero--image"
-      aria-label="Scene 4"
+      class="hero hero--image hero--event hero--wedding hero--reveal"
+      aria-label="Subho Porinoy wedding ceremony"
     >
       <div class="hero__background">
-        <h1>Incididunt ut labore</h1>
+        <div class="event-title event-title--wedding">
+
+          <h3 class="event-title__heading" lang="bn">
+            <span class="event-title__heading-divider" aria-hidden="true">||</span>
+            শুভ পরিণয়
+            <span class="event-title__heading-divider" aria-hidden="true">||</span>
+          </h3>
+
+          <h3 class="event-title__subtitle" lang="en">
+            Wedding
+          </h3>
+
+          <div class="event-details">
+
+            <div class="event-details__item">
+              <p class="event-details__label">VENUE</p>
+              <a
+                class="event-details__value event-details__value-link"
+                href="https://maps.app.goo.gl/xr9Wr1bbw8cJAFgf9"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Vijay Manzil</a>
+            </div>
+
+            <div class="event-details__item">
+              <p class="event-details__label">TIME</p>
+              <p class="event-details__value">
+                11:00 AM – 12:00 PM
+              </p>
+            </div>
+
+            <div class="event-details__item">
+              <p class="event-details__label">THEME</p>
+              <p class="event-details__value">White</p>
+            </div>
+
+          </div>
+        </div>
       </div>
 
       <img
@@ -106,13 +201,44 @@
       >
     </section>
 
-    <!-- Scene 5 -->
+    <!-- Scene 5: Reception -->
     <section
-      class="hero hero--image"
-      aria-label="Scene 5"
+      class="hero hero--image hero--event hero--reception hero--reveal"
+      aria-label="Wedding reception"
     >
       <div class="hero__background">
-        <h1>Et dolore magna aliqua</h1>
+        <div class="event-title event-title--reception">
+
+          <h3 class="event-title__heading p-b-24">
+            RECEPTION
+          </h3>
+
+          <div class="event-details">
+
+            <div class="event-details__item">
+              <p class="event-details__label">VENUE</p>
+              <a
+                class="event-details__value event-details__value-link"
+                href="https://maps.app.goo.gl/D7Js4U2ociYYsayq7"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Jalshaghar Bhavan
+              </a>
+              <p class="event-details__value">
+                Jalpaiguri
+              </p>
+            </div>
+
+            <div class="event-details__item">
+              <p class="event-details__label">TIME</p>
+              <p class="event-details__value">
+                7:00 PM – 10:00 PM
+              </p>
+            </div>
+
+          </div>
+        </div>
       </div>
 
       <img

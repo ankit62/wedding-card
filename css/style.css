@@ -3,6 +3,14 @@
    RESET
 ======================================== */
 
+@font-face {
+  font-family: "Kalpana Unicode";
+  src: url("../Kalpana%20UNICODE.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -82,4 +90,612 @@ body {
 
   object-fit: cover;
   object-position: center;
+}
+
+/* ========================================
+   OPENING WEDDING TITLE
+======================================== */
+
+.hero--opening .hero__background {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.wedding-title {
+  position: absolute;
+  top: 8%;
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  margin: 0;
+  padding: 0 20px;
+
+  color: #fff4dc;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  text-align: center;
+
+  text-shadow: 0 1px 5px rgb(45 25 15 / 18%);
+}
+
+/* Bride's name */
+
+.wedding-title__bride {
+  margin: 0;
+
+  font-size: 3.6rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.025em;
+
+}
+
+/* Weds */
+
+.wedding-title__connector {
+  margin: 10px 0 8px;
+
+  font-size: 1.8rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+
+}
+
+/* Groom's name */
+
+.wedding-title__groom {
+  margin: 0;
+
+  font-size: 3.6rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.025em;
+
+}
+
+/* Date and location */
+
+.wedding-title__details {
+  margin: 20px 0 0;
+
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+
+}
+
+.wedding-title__details span {
+  padding: 0 5px;
+}
+
+/* ========================================
+   EVENT INVITATIONS - SHARED STYLING
+======================================== */
+
+.hero--event .hero__background {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.event-title {
+  position: absolute;
+  top: 16%;
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  padding: 0 24px;
+
+  color: #fff8eb;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  text-align: center;
+
+  text-shadow: 0 1px 5px rgb(45 25 15 / 22%);
+}
+
+/* Bengali event heading */
+
+.event-title__heading {
+  margin: 0;
+
+  font-family: "Kalpana Unicode", "Noto Serif Bengali", serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+
+  color: #fff8eb;
+}
+
+.event-title__heading-divider {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+/* Ornamental divider */
+
+.event-title__ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: min(190px, 45%);
+  gap: 12px;
+
+  margin: 16px 0 28px;
+
+  color: #e9d8b5;
+}
+
+.event-title__ornament span:not(.event-title__diamond) {
+  flex: 1;
+  height: 1px;
+
+  background: #c6a66b;
+  opacity: 0.8;
+}
+
+.event-title__diamond {
+  font-size: 13px;
+  line-height: 1;
+  color: #c6a66b;
+}
+
+/* Event details */
+
+.event-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 22px;
+  width: 100%;
+}
+
+.event-details__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 3px;
+}
+
+.event-details__label {
+  margin: 0;
+
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+
+  color: #e9d8b5;
+}
+
+.event-details__value {
+  margin: 0;
+
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.015em;
+
+  color: #fff8eb;
+}
+
+.event-details__value-link {
+  color: inherit;
+  pointer-events: auto;
+  text-decoration: none;
+}
+
+.event-details__value-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   SCROLL-TRIGGERED TEXT REVEAL
+======================================== */
+
+.hero--reveal .wedding-title > *,
+.hero--reveal .event-title__heading,
+.hero--reveal .event-title__subtitle,
+.hero--reveal .event-title__ornament,
+.hero--reveal .event-details__item {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 950ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero--reveal.is-visible .wedding-title > *,
+.hero--reveal.is-visible .event-title__heading,
+.hero--reveal.is-visible .event-title__subtitle,
+.hero--reveal.is-visible .event-title__ornament,
+.hero--reveal.is-visible .event-details__item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero--opening .wedding-title__bride {
+  transition-delay: 300ms;
+}
+
+.hero--opening .wedding-title__connector {
+  transition-delay: 800ms;
+}
+
+.hero--opening .wedding-title__groom {
+  transition-delay: 1250ms;
+}
+
+.hero--opening .wedding-title__details {
+  transition-delay: 1700ms;
+}
+
+.hero--event .event-title__subtitle {
+  transition-delay: 300ms;
+}
+
+.hero--event .event-title__ornament {
+  transition-delay: 600ms;
+}
+
+.hero--event .event-details__item:nth-child(1) {
+  transition-delay: 900ms;
+}
+
+.hero--event .event-details__item:nth-child(2) {
+  transition-delay: 1200ms;
+}
+
+.hero--event .event-details__item:nth-child(3) {
+  transition-delay: 1500ms;
+}
+
+/* ========================================
+   SUBHO PORINOY - WEDDING CEREMONY
+======================================== */
+
+.event-title--wedding {
+  top: 14%;
+}
+
+/* Bengali wedding heading */
+
+.event-title--wedding .event-title__heading {
+  font-size: 32px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #fff8ed;
+}
+
+/* English WEDDING subtitle */
+
+.event-title__subtitle {
+  margin: 4px 0 0;
+  padding-bottom: 24px;
+
+  font-family: "Rouge Script", cursive;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+
+  padding-left: 0;
+
+  color: #e6d3ad;
+}
+
+/* Wedding divider spacing */
+
+.event-title--wedding .event-title__ornament {
+  width: min(210px, 48%);
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+/* Wedding event details */
+
+.event-title--wedding .event-details {
+  gap: 24px;
+}
+
+.event-title--wedding .event-details__label {
+  color: #e6d3ad;
+  letter-spacing: 0.22em;
+}
+
+.event-title--wedding .event-details__value {
+  color: #fff8ed;
+  font-size: 1.9rem;
+}
+
+/* ========================================
+   RECEPTION
+======================================== */
+
+.event-title--reception {
+  top: 17%;
+  padding-inline: 24px;
+
+  color: #fff8ed;
+}
+
+/* Reception title */
+
+.event-title--reception .event-title__heading {
+  font-family: "Italianno", cursive;
+  font-size: 2.8rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+
+  color: #fff8ed;
+}
+
+/* Reception divider */
+
+.event-title--reception .event-title__ornament {
+  width: min(220px, 50%);
+  margin-top: 25px;
+  margin-bottom: 34px;
+
+  color: #e6d3ad;
+}
+
+.event-title--reception .event-title__ornament span:not(.event-title__diamond) {
+  background: #c5a46d;
+  opacity: 0.9;
+}
+
+.event-title--reception .event-title__diamond {
+  color: #c5a46d;
+  font-size: 15px;
+}
+
+/* Reception venue and time */
+
+.event-title--reception .event-details {
+  gap: 25px;
+}
+
+.event-title--reception .event-details__item {
+  gap: 0;
+}
+
+.event-title--reception .event-details__value {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.025em;
+
+  color: #fff8ed;
+  text-shadow: 0 1px 5px rgb(35 22 10 / 28%);
+}
+
+/* Give the venue slightly more prominence */
+
+.event-title--reception .event-details__item:first-child .event-details__value {
+  font-size: 2.15rem;
+  font-weight: 500;
+  color: #f7f2e9;
+}
+
+/* ========================================
+   ENTRANCE ANIMATION
+======================================== */
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--reveal .wedding-title > *,
+  .hero--reveal .event-title__heading,
+  .hero--reveal .event-title__subtitle,
+  .hero--reveal .event-title__ornament,
+  .hero--reveal .event-details__item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ========================================
+   MOBILE ADJUSTMENTS
+======================================== */
+
+@media (max-width: 600px) {
+
+  /* Opening invitation */
+
+  .wedding-title {
+    top: 14%;
+    padding-inline: 16px;
+  }
+
+  .wedding-title__bride,
+  .wedding-title__groom {
+    font-size: 2.2rem;
+  }
+
+  .wedding-title__connector {
+    margin-top: 8px;
+    margin-bottom: 6px;
+    font-size: 1.25rem;
+  }
+
+  .wedding-title__details {
+    margin-top: 16px;
+    font-size: 0.86rem;
+    letter-spacing: 0.09em;
+  }
+
+  /* Gaye Holud */
+
+  .event-title {
+    top: 12%;
+    padding-inline: 18px;
+  }
+
+  .event-title__heading {
+    font-size: 32px;
+  }
+
+  .event-title__ornament {
+    width: min(160px, 50%);
+    margin-top: 12px;
+    margin-bottom: 22px;
+  }
+
+  .event-details {
+    gap: 18px;
+  }
+
+  .event-details__label {
+    font-size: 0.78rem;
+  }
+
+  .event-details__value {
+    font-size: 1.25rem;
+  }
+
+  /* Subho Porinoy */
+
+  .event-title--wedding {
+    top: 10%;
+    padding-inline: 18px;
+  }
+
+  .event-title--wedding .event-title__heading {
+    font-size: 32px;
+  }
+
+  .event-title__subtitle {
+    margin-top: 2px;
+    font-size: 28px;
+    letter-spacing: 0;
+    padding-left: 0;
+  }
+
+  .event-title--wedding .event-title__ornament {
+    width: min(170px, 52%);
+    margin-top: 15px;
+    margin-bottom: 22px;
+  }
+
+  .event-title--wedding .event-details {
+    gap: 19px;
+  }
+
+  .event-title--wedding .event-details__label {
+    font-size: 0.78rem;
+  }
+
+  .event-title--wedding .event-details__value {
+    font-size: 1.28rem;
+  }
+
+  /* Reception */
+
+  .event-title--reception {
+    top: 12%;
+    padding-inline: 18px;
+  }
+
+  .event-title--reception .event-title__heading {
+    font-size: 1.55rem;
+    letter-spacing: 0.16em;
+    padding-left: 0.16em;
+  }
+
+  .event-title--reception .event-title__ornament {
+    width: min(175px, 55%);
+    margin-top: 20px;
+    margin-bottom: 26px;
+  }
+
+  .event-title--reception .event-details {
+    gap: 21px;
+  }
+
+  .event-title--reception .event-details__value {
+    font-size: 1.35rem;
+  }
+
+  .event-title--reception .event-details__item:first-child .event-details__value {
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 600px) and (min-height: 700px) {
+  .wedding-title__bride,
+  .wedding-title__groom {
+    font-size: 2.75rem;
+  }
+
+  .wedding-title__connector {
+    font-size: 1.5625rem;
+  }
+
+  .wedding-title__details {
+    font-size: 1.075rem;
+  }
+
+  .event-title__heading {
+    font-size: 32px;
+  }
+
+  .event-title__subtitle {
+    font-size: 28px;
+  }
+
+  .event-details__label,
+  .event-title--wedding .event-details__label {
+    font-size: 0.975rem;
+  }
+
+  .event-details__value {
+    font-size: 1.5625rem;
+  }
+
+  .event-title--wedding .event-title__heading {
+    font-size: 32px;
+  }
+
+  .event-title--wedding .event-details__value {
+    font-size: 1.6rem;
+  }
+
+  .event-title--reception .event-title__heading {
+    font-size: 1.9375rem;
+  }
+
+  .event-title--reception .event-details__value {
+    font-size: 1.6875rem;
+  }
+
+  .event-title--reception .event-details__item:first-child .event-details__value {
+    font-size: 1.8125rem;
+  }
 }
