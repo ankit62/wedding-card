@@ -5,7 +5,7 @@
 
 @font-face {
   font-family: "Kalpana Unicode";
-  src: url("..fonts\Kalpana%20UNICODE.ttf") format("truetype");
+  src: url("../fonts/Kalpana%20UNICODE.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
