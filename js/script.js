@@ -234,6 +234,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const video = document.getElementById("hero-video");
 
   if (videoScene && video) {
+    video.addEventListener("playing", () => {
+      video.classList.add("is-playing");
+    });
+
+    video.addEventListener("pause", () => {
+      video.classList.remove("is-playing");
+    });
+
     const videoObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
