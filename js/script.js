@@ -16,6 +16,202 @@ document.addEventListener("DOMContentLoaded", () => {
     "(prefers-reduced-motion: reduce)"
   ).matches;
 
+  const petalScene = document.getElementById("scene-1");
+  const petalCanvas = petalScene?.querySelector(".petal-canvas");
+  const petalContext = petalCanvas?.getContext("2d");
+
+  if (
+    petalScene && petalCanvas && petalContext &&
+    !prefersReducedMotion
+  ) {
+    const petalColors = ["#FFFFFF", "#FFF9FB", "#FFE4E1", "#FADADD", "#FFB6C1"];
+    const petalCount = 25;
+    let canvasWidth = 0;
+    let canvasHeight = 0;
+    let pixelRatio = 1;
+    let animationFrame = null;
+    let lastFrameTime = 0;
+    let animationActive = false;
+    let petals = [];
+
+    const randomBetween = (min, max) => min + Math.random() * (max - min);
+
+    const resetPetal = (petal, startAbove = false) => {
+      petal.x = Math.random() * canvasWidth;
+      petal.y = startAbove ? randomBetween(-canvasHeight, 0) : -20;
+      petal.speed = randomBetween(0.45, 1.15);
+      petal.sway = randomBetween(12, 42);
+      petal.swaySpeed = randomBetween(0.00045, 0.0011);
+      petal.phase = Math.random() * Math.PI * 2;
+      petal.rotation = Math.random() * Math.PI * 2;
+      petal.rotationSpeed = randomBetween(-0.012, 0.012);
+      petal.flipPhase = Math.random() * Math.PI * 2;
+      petal.flipSpeed = randomBetween(0.018, 0.04);
+      petal.scale = randomBetween(0.4, 0.6);
+      petal.opacity = randomBetween(0.75, 0.95);
+      petal.color = petalColors[Math.floor(Math.random() * petalColors.length)];
+    };
+
+    const resizeCanvas = () => {
+      const previousWidth = canvasWidth;
+      const previousHeight = canvasHeight;
+      canvasWidth = window.innerWidth;
+      canvasHeight = window.innerHeight;
+      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+      petalCanvas.width = Math.round(canvasWidth * pixelRatio);
+      petalCanvas.height = Math.round(canvasHeight * pixelRatio);
+      petalContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      if (previousWidth && previousHeight) {
+        petals.forEach((petal) => {
+          petal.x = (petal.x / previousWidth) * canvasWidth;
+          petal.y = (petal.y / previousHeight) * canvasHeight;
+        });
+      }
+    };
+
+    const updatePetalClip = () => {
+      const sceneBounds = petalScene.getBoundingClientRect();
+      const topInset = Math.max(0, sceneBounds.top);
+      const bottomInset = Math.max(0, window.innerHeight - sceneBounds.bottom);
+
+      petalCanvas.style.clipPath = `inset(${topInset}px 0 ${bottomInset}px 0)`;
+      return sceneBounds.bottom > 0 && sceneBounds.top < window.innerHeight;
+    };
+
+    const drawPetal = (petal, time, delta) => {
+      const sway = Math.sin(time * petal.swaySpeed + petal.phase) * petal.sway;
+      const x = petal.x + sway;
+      petal.y += petal.speed * delta;
+      petal.rotation += petal.rotationSpeed * delta;
+      petal.flipPhase += petal.flipSpeed * delta;
+
+      if (petal.y > canvasHeight + 20 || x < -30 || x > canvasWidth + 30) {
+        resetPetal(petal);
+        return;
+      }
+
+      const flipScale = Math.cos(petal.flipPhase);
+
+      petalContext.save();
+      petalContext.translate(x, petal.y);
+      petalContext.rotate(petal.rotation + Math.sin(petal.phase + time * 0.0005) * 0.18);
+      petalContext.scale(petal.scale * flipScale, petal.scale);
+      petalContext.globalAlpha = petal.opacity;
+      petalContext.fillStyle = petal.color;
+      petalContext.beginPath();
+      petalContext.moveTo(0, -14);
+      petalContext.bezierCurveTo(8, -12, 12, -3, 8, 5);
+      petalContext.bezierCurveTo(5, 11, 1, 14, 0, 14);
+      petalContext.bezierCurveTo(-3, 10, -10, 5, -9, -3);
+      petalContext.bezierCurveTo(-8, -9, -4, -12, 0, -14);
+      petalContext.fill();
+      petalContext.restore();
+    };
+
+    const animatePetals = (time) => {
+      if (!animationActive) {
+        return;
+      }
+
+      if (!updatePetalClip()) {
+        stopPetals();
+        return;
+      }
+
+      const delta = lastFrameTime
+        ? Math.min((time - lastFrameTime) / (1000 / 60), 2)
+        : 1;
+      lastFrameTime = time;
+      petalContext.clearRect(0, 0, canvasWidth, canvasHeight);
+      petals.forEach((petal) => drawPetal(petal, time, delta));
+      animationFrame = window.requestAnimationFrame(animatePetals);
+    };
+
+    const startPetals = () => {
+      if (animationActive) {
+        return;
+      }
+
+      animationActive = true;
+      lastFrameTime = 0;
+      petalCanvas.classList.add("is-active");
+      animationFrame = window.requestAnimationFrame(animatePetals);
+    };
+
+    const stopPetals = () => {
+      animationActive = false;
+      if (animationFrame !== null) {
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+      }
+      petalContext.clearRect(0, 0, canvasWidth, canvasHeight);
+      petalCanvas.classList.remove("is-active");
+    };
+
+    const updatePetalScope = () => {
+      if (updatePetalClip()) {
+        startPetals();
+      } else {
+        stopPetals();
+      }
+    };
+
+    resizeCanvas();
+    petals = Array.from({ length: petalCount }, () => {
+      const petal = {};
+      resetPetal(petal, true);
+      return petal;
+    });
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      updatePetalScope();
+    }, { passive: true });
+    window.addEventListener("scroll", updatePetalScope, { passive: true });
+
+    if ("IntersectionObserver" in window) {
+      const petalObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              updatePetalScope();
+            } else {
+              stopPetals();
+            }
+          });
+        },
+        { threshold: 0 }
+      );
+
+      petalObserver.observe(petalScene);
+    }
+
+    updatePetalScope();
+  }
+
+  const arrivalScene = document.getElementById("arrival-scene");
+
+  if (arrivalScene) {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      arrivalScene.classList.add("is-arrived");
+    } else {
+      const arrivalObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-arrived");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+
+      arrivalObserver.observe(arrivalScene);
+    }
+  }
+
   if (prefersReducedMotion || !("IntersectionObserver" in window)) {
     revealScenes.forEach((scene) => scene.classList.add("is-visible"));
   } else {
