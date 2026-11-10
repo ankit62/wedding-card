@@ -69,16 +69,16 @@ document.addEventListener("DOMContentLoaded", () => {
       koiCanvas.height = Math.round(canvasHeight * pixelRatio);
       koiContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-      const baseLength = Math.max(70, Math.min(canvasWidth * 0.22, 130));
+      const baseLength = Math.max(54, Math.min(canvasWidth * 0.17, 100));
       fish = [
-        { x: canvasWidth * 0.22, lane: 0.4, direction: 1, phase: 0.4, size: 1 },
-        { x: canvasWidth * 0.75, lane: 0.51, direction: -1, phase: 2.4, size: 0.82 },
-        { x: canvasWidth * 0.42, lane: 0.59, direction: 1, phase: 4.1, size: 0.7 }
+        { x: canvasWidth * 0.18, lane: 0.46, direction: 1, phase: 0.4, scale: 1 },
+        { x: canvasWidth * 0.72, lane: 0.53, direction: -1, phase: 2.4, scale: 0.82 },
+        { x: canvasWidth * 0.43, lane: 0.58, direction: 1, phase: 4.1, scale: 0.72 }
       ].map((koi, index) => ({
         ...koi,
-        length: baseLength * koi.size,
-        height: baseLength * koi.size * 0.38,
-        speed: 0.65 + index * 0.12
+        length: baseLength * koi.scale,
+        height: baseLength * koi.scale * 0.38,
+        speed: 0.55 + index * 0.12
       }));
     };
 
@@ -86,13 +86,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const length = koi.length;
       const height = koi.height;
       koi.x += koi.direction * koi.speed * delta;
-
-      if (koi.x > canvasWidth - length * 0.55) {
-        koi.x = canvasWidth - length * 0.55;
-        koi.direction = -1;
-      } else if (koi.x < length * 0.55) {
-        koi.x = length * 0.55;
-        koi.direction = 1;
+      if (koi.x < length / 2 || koi.x > canvasWidth - length / 2) {
+        koi.direction *= -1;
+        koi.x = Math.min(canvasWidth - length / 2, Math.max(length / 2, koi.x));
       }
 
       const y = canvasHeight * koi.lane +
@@ -101,38 +97,37 @@ document.addEventListener("DOMContentLoaded", () => {
       koiContext.save();
       koiContext.translate(koi.x, y);
       koiContext.scale(koi.direction, 1);
-      koiContext.rotate(Math.sin(time * 0.002 + koi.phase) * 0.04);
+      koiContext.rotate(Math.sin(time * 0.002 + koi.phase) * 0.035);
 
-      const tailWag = Math.sin(time * 0.013 + koi.phase) * 0.3;
       koiContext.save();
-      koiContext.translate(-length * 0.37, 0);
-      koiContext.rotate(tailWag);
-      koiContext.fillStyle = "#e97c37";
+      koiContext.translate(-length * 0.38, 0);
+      koiContext.rotate(Math.sin(time * 0.013 + koi.phase) * 0.3);
+      koiContext.fillStyle = "#e97837";
       koiContext.beginPath();
       koiContext.moveTo(0, 0);
-      koiContext.bezierCurveTo(-length * 0.12, -height * 0.25, -length * 0.23, -height * 0.58, -length * 0.34, -height * 0.48);
-      koiContext.quadraticCurveTo(-length * 0.27, 0, -length * 0.34, height * 0.48);
-      koiContext.bezierCurveTo(-length * 0.23, height * 0.58, -length * 0.12, height * 0.25, 0, 0);
+      koiContext.bezierCurveTo(-length * 0.12, -height * 0.25, -length * 0.22, -height * 0.56, -length * 0.34, -height * 0.46);
+      koiContext.quadraticCurveTo(-length * 0.27, 0, -length * 0.34, height * 0.46);
+      koiContext.bezierCurveTo(-length * 0.22, height * 0.56, -length * 0.12, height * 0.25, 0, 0);
       koiContext.fill();
       koiContext.restore();
 
       koiContext.fillStyle = "#fff3dc";
-      koiContext.strokeStyle = "rgb(24 76 72 / 45%)";
+      koiContext.strokeStyle = "rgb(24 76 72 / 50%)";
       koiContext.lineWidth = 1;
       koiContext.beginPath();
       koiContext.moveTo(length * 0.48, 0);
-      koiContext.bezierCurveTo(length * 0.3, -height * 0.46, -length * 0.23, -height * 0.42, -length * 0.42, 0);
-      koiContext.bezierCurveTo(-length * 0.23, height * 0.42, length * 0.3, height * 0.46, length * 0.48, 0);
+      koiContext.bezierCurveTo(length * 0.28, -height * 0.46, -length * 0.24, -height * 0.42, -length * 0.42, 0);
+      koiContext.bezierCurveTo(-length * 0.24, height * 0.42, length * 0.28, height * 0.46, length * 0.48, 0);
       koiContext.closePath();
       koiContext.fill();
       koiContext.stroke();
 
       koiContext.save();
       koiContext.clip();
-      koiContext.fillStyle = "#e97c37";
+      koiContext.fillStyle = "#e97837";
       koiContext.beginPath();
-      koiContext.ellipse(length * 0.05, -height * 0.16, length * 0.16, height * 0.23, -0.2, 0, Math.PI * 2);
-      koiContext.ellipse(-length * 0.24, height * 0.12, length * 0.13, height * 0.2, 0.2, 0, Math.PI * 2);
+      koiContext.ellipse(length * 0.05, -height * 0.16, length * 0.16, height * 0.22, -0.2, 0, Math.PI * 2);
+      koiContext.ellipse(-length * 0.23, height * 0.1, length * 0.13, height * 0.2, 0.2, 0, Math.PI * 2);
       koiContext.fill();
       koiContext.fillStyle = "#d64d3d";
       koiContext.beginPath();
@@ -152,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       koiContext.fillStyle = "#173a37";
       koiContext.beginPath();
-      koiContext.arc(length * 0.34, -height * 0.1, 2, 0, Math.PI * 2);
+      koiContext.arc(length * 0.34, -height * 0.1, 1.8, 0, Math.PI * 2);
       koiContext.fill();
       koiContext.restore();
     };
@@ -162,11 +157,18 @@ document.addEventListener("DOMContentLoaded", () => {
       fish.forEach((koi) => drawKoi(koi, time, delta));
     };
 
+    const stopKoi = () => {
+      animationActive = false;
+      if (animationFrame !== null) {
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+      }
+    };
+
     const animateKoi = (time) => {
       if (!animationActive) {
         return;
       }
-
       const delta = lastFrameTime
         ? Math.min((time - lastFrameTime) / (1000 / 60), 2)
         : 1;
@@ -182,14 +184,6 @@ document.addEventListener("DOMContentLoaded", () => {
       animationActive = true;
       lastFrameTime = 0;
       animationFrame = window.requestAnimationFrame(animateKoi);
-    };
-
-    const stopKoi = () => {
-      animationActive = false;
-      if (animationFrame !== null) {
-        window.cancelAnimationFrame(animationFrame);
-        animationFrame = null;
-      }
     };
 
     resizeKoiCanvas();
@@ -212,7 +206,6 @@ document.addEventListener("DOMContentLoaded", () => {
         },
         { threshold: 0 }
       );
-
       koiObserver.observe(koiScene);
     } else {
       startKoi();
