@@ -6,7 +6,76 @@ if (isPageRefresh && "scrollRestoration" in history) {
   history.scrollRestoration = "manual";
 }
 
+const syncVisibleViewportHeight = () => {
+  const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+  document.documentElement.style.setProperty(
+    "--visible-viewport-height",
+    `${viewportHeight}px`
+  );
+};
+
+syncVisibleViewportHeight();
+window.addEventListener("resize", syncVisibleViewportHeight, { passive: true });
+window.visualViewport?.addEventListener("resize", syncVisibleViewportHeight, {
+  passive: true
+});
+
 document.addEventListener("DOMContentLoaded", () => {
+  const fullscreenButton = document.getElementById("fullscreen-toggle");
+
+  if (fullscreenButton) {
+    const rootElement = document.documentElement;
+    const requestFullscreen = rootElement.requestFullscreen ||
+      rootElement.webkitRequestFullscreen;
+    const exitFullscreen = document.exitFullscreen ||
+      document.webkitExitFullscreen;
+    const fullscreenHelp = document.getElementById("fullscreen-help");
+    const supportsFullscreen = Boolean(requestFullscreen && exitFullscreen);
+
+    const updateFullscreenButton = () => {
+      const isFullscreen = Boolean(
+        document.fullscreenElement || document.webkitFullscreenElement
+      );
+      const label = supportsFullscreen
+        ? isFullscreen ? "Exit fullscreen" : "Enter fullscreen"
+        : "Fullscreen options";
+
+      fullscreenButton.setAttribute("aria-label", label);
+      fullscreenButton.setAttribute("aria-pressed", String(isFullscreen));
+      fullscreenButton.title = label;
+      fullscreenButton.querySelector(".fullscreen-toggle__icon").textContent =
+        isFullscreen ? "×" : "⛶";
+    };
+
+    fullscreenButton.addEventListener("click", async () => {
+      if (!supportsFullscreen) {
+        fullscreenHelp.hidden = !fullscreenHelp.hidden;
+        return;
+      }
+
+      try {
+        const isFullscreen = Boolean(
+          document.fullscreenElement || document.webkitFullscreenElement
+        );
+        const result = isFullscreen
+          ? exitFullscreen.call(document)
+          : requestFullscreen.call(rootElement);
+
+        await result;
+      } catch (error) {
+        fullscreenHelp.hidden = false;
+        console.warn("Fullscreen could not be changed:", error);
+      }
+    });
+
+    if (supportsFullscreen) {
+      document.addEventListener("fullscreenchange", updateFullscreenButton);
+      document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
+    }
+
+    updateFullscreenButton();
+  }
+
   const weddingCountdownDays = document.getElementById("wedding-countdown-days");
   const weddingCountdownHours = document.getElementById("wedding-countdown-hours");
   const weddingCountdownMinutes = document.getElementById("wedding-countdown-minutes");

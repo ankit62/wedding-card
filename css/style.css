@@ -51,7 +51,9 @@ body {
   position: relative;
   width: 100%;
   height: 100vh;
-  height: 100svh;
+  height: 100dvh;
+  height: var(--visible-viewport-height, 100dvh);
+  z-index: 11;
 
   margin: 0;
   padding: 0;
@@ -89,6 +91,60 @@ body {
 
 .petal-canvas.is-active {
   visibility: visible;
+}
+
+.fullscreen-toggle {
+  position: fixed;
+  z-index: 20;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: grid;
+  width: 48px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(255 248 230 / 70%);
+  border-radius: 50%;
+  background: rgb(35 57 49 / 88%);
+  color: #fff8e9;
+  cursor: pointer;
+  box-shadow: 0 3px 14px rgb(0 0 0 / 24%);
+}
+
+.fullscreen-toggle[hidden] {
+  display: none;
+}
+
+.fullscreen-toggle__icon {
+  font-family: Arial, sans-serif;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.fullscreen-toggle:focus-visible {
+  outline: 3px solid #e6d3ad;
+  outline-offset: 3px;
+}
+
+.fullscreen-help {
+  position: fixed;
+  z-index: 20;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 60px);
+  width: min(290px, calc(100vw - 32px));
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid rgb(255 248 230 / 58%);
+  border-radius: 3px;
+  background: rgb(35 57 49 / 96%);
+  color: #fff8e9;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.35;
+  box-shadow: 0 3px 14px rgb(0 0 0 / 24%);
+}
+
+.fullscreen-help[hidden] {
+  display: none;
 }
 
 /* GROOM'S MOTORCYCLE ARRIVAL */
@@ -153,10 +209,6 @@ body {
 /* ========================================
    VIDEO SECTION
 ======================================== */
-
-#video-scene {
-  z-index: 11;
-}
 
 .hero--video .hero__media {
   position: absolute;
