@@ -225,6 +225,7 @@ body {
 .wedding-title__bride {
   margin: 0;
 
+  font-family: "Great Vibes", cursive;
   font-size: 3.6rem;
   font-weight: 400;
   line-height: 1.05;
@@ -237,11 +238,11 @@ body {
 .wedding-title__connector {
   margin: 10px 0 8px;
 
+  font-family: "Great Vibes", cursive;
   font-size: 1.8rem;
   font-weight: 400;
-  font-style: italic;
   line-height: 1.2;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 
 }
 
@@ -250,6 +251,7 @@ body {
 .wedding-title__groom {
   margin: 0;
 
+  font-family: "Great Vibes", cursive;
   font-size: 3.6rem;
   font-weight: 400;
   line-height: 1.05;
@@ -365,7 +367,7 @@ body {
   flex-direction: column;
   align-items: center;
 
-  gap: 22px;
+  gap: 8px;
   width: 100%;
 }
 
@@ -391,7 +393,8 @@ body {
 .event-details__value {
   margin: 0;
 
-  font-size: 1.8rem;
+  font-family: "Alice", serif;
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.3;
   letter-spacing: 0.015em;
@@ -471,6 +474,10 @@ body {
   transition-delay: 1500ms;
 }
 
+.hero--event .event-details__item:nth-child(4) {
+  transition-delay: 1800ms;
+}
+
 /* ========================================
    SUBHO PORINOY - WEDDING CEREMONY
 ======================================== */
@@ -492,9 +499,9 @@ body {
 
 .event-title__subtitle {
   margin: 4px 0 0;
-  padding-bottom: 24px;
+  padding-bottom: 8px;
 
-  font-family: "Rouge Script", cursive;
+  font-family: "Great Vibes", cursive;
   font-size: 28px;
   font-weight: 400;
   line-height: 1.4;
@@ -516,7 +523,7 @@ body {
 /* Wedding event details */
 
 .event-title--wedding .event-details {
-  gap: 24px;
+  gap: 8px;
 }
 
 .event-title--wedding .event-details__label {
@@ -526,7 +533,6 @@ body {
 
 .event-title--wedding .event-details__value {
   color: #fff8ed;
-  font-size: 1.9rem;
 }
 
 /* ========================================
@@ -543,12 +549,12 @@ body {
 /* Reception title */
 
 .event-title--reception .event-title__heading {
-  font-family: "Italianno", cursive;
-  font-size: 2.8rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: 0.2em;
-  padding-left: 0.2em;
+  font-family: "Great Vibes", cursive;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  padding-left: 0;
 
   color: #fff8ed;
 }
@@ -576,7 +582,7 @@ body {
 /* Reception venue and time */
 
 .event-title--reception .event-details {
-  gap: 25px;
+  gap: 8px;
 }
 
 .event-title--reception .event-details__item {
@@ -584,8 +590,7 @@ body {
 }
 
 .event-title--reception .event-details__value {
-  font-family: "EB Garamond", Georgia, serif;
-  font-size: 2rem;
+  font-family: "Alice", serif;
   font-weight: 400;
   line-height: 1.35;
   letter-spacing: 0.025em;
@@ -597,7 +602,6 @@ body {
 /* Give the venue slightly more prominence */
 
 .event-title--reception .event-details__item:first-child .event-details__value {
-  font-size: 2.15rem;
   font-weight: 500;
   color: #f7f2e9;
 }
@@ -673,7 +677,7 @@ body {
 
 .wedding-countdown__to-go {
   margin-top: 20px;
-  font-family: "Cormorant Garamond", Georgia, serif;
+  font-family: "Great Vibes", cursive;
   font-size: 2rem;
   font-weight: 500;
 }
@@ -752,15 +756,11 @@ body {
   }
 
   .event-details {
-    gap: 18px;
+    gap: 8px;
   }
 
   .event-details__label {
     font-size: 0.78rem;
-  }
-
-  .event-details__value {
-    font-size: 1.25rem;
   }
 
   /* Subho Porinoy */
@@ -788,15 +788,11 @@ body {
   }
 
   .event-title--wedding .event-details {
-    gap: 19px;
+    gap: 8px;
   }
 
   .event-title--wedding .event-details__label {
     font-size: 0.78rem;
-  }
-
-  .event-title--wedding .event-details__value {
-    font-size: 1.28rem;
   }
 
   /* Reception */
@@ -807,9 +803,9 @@ body {
   }
 
   .event-title--reception .event-title__heading {
-    font-size: 1.55rem;
-    letter-spacing: 0.16em;
-    padding-left: 0.16em;
+    font-size: 28px;
+    letter-spacing: 0;
+    padding-left: 0;
   }
 
   .event-title--reception .event-title__ornament {
@@ -819,15 +815,7 @@ body {
   }
 
   .event-title--reception .event-details {
-    gap: 21px;
-  }
-
-  .event-title--reception .event-details__value {
-    font-size: 1.35rem;
-  }
-
-  .event-title--reception .event-details__item:first-child .event-details__value {
-    font-size: 1.45rem;
+    gap: 8px;
   }
 
   .wedding-countdown {
@@ -880,27 +868,12 @@ body {
     font-size: 0.975rem;
   }
 
-  .event-details__value {
-    font-size: 1.5625rem;
-  }
-
   .event-title--wedding .event-title__heading {
     font-size: 32px;
   }
 
-  .event-title--wedding .event-details__value {
-    font-size: 1.6rem;
-  }
-
   .event-title--reception .event-title__heading {
-    font-size: 1.9375rem;
+    font-size: 28px;
   }
 
-  .event-title--reception .event-details__value {
-    font-size: 1.6875rem;
-  }
-
-  .event-title--reception .event-details__item:first-child .event-details__value {
-    font-size: 1.8125rem;
-  }
 }
