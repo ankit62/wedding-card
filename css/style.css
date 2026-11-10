@@ -512,6 +512,12 @@ body {
   color: #e6d3ad;
 }
 
+.hero--bodhu-boron .event-title__heading,
+.hero--bodhu-boron .event-title__heading-divider,
+.hero--bodhu-boron .event-title__subtitle {
+  color: #174C3D;
+}
+
 /* Wedding divider spacing */
 
 .event-title--wedding .event-title__ornament {
@@ -876,4 +882,9 @@ body {
     font-size: 28px;
   }
 
+}
+
+.hero--bodhu-boron .event-details__label,
+.hero--bodhu-boron .event-details__value {
+  color: #174C3D;
 }
