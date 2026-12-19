@@ -344,6 +344,11 @@ document.addEventListener("DOMContentLoaded", () => {
         isFullscreen ? "Exit fullscreen" : "Enter fullscreen"
       );
       fullscreenToggle.title = isFullscreen ? "Exit fullscreen" : "Enter fullscreen";
+
+      if (fullscreenTooltip) {
+        fullscreenTooltip.classList.toggle("is-visible", !isFullscreen);
+        fullscreenTooltip.setAttribute("aria-hidden", String(isFullscreen));
+      }
     };
 
     fullscreenToggle.addEventListener("click", async () => {
@@ -363,13 +368,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("fullscreenchange", updateFullscreenButton);
     updateFullscreenButton();
-
-    fullscreenTooltip.classList.add("is-visible");
-    fullscreenTooltip.setAttribute("aria-hidden", "false");
-
-    window.setTimeout(() => {
-      fullscreenTooltip.classList.remove("is-visible");
-      fullscreenTooltip.setAttribute("aria-hidden", "true");
-    }, 5000);
   }
 });
