@@ -65,6 +65,40 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+@media (pointer: coarse) {
+  .page-control {
+    width: 52px;
+    height: 52px;
+  }
+
+  .fullscreen-icon img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .scroll-cue {
+    min-width: 52px;
+  }
+
+  .scroll-cue__label {
+    font-size: 14px;
+  }
+
+  .scroll-cue__arrows {
+    width: 22px;
+    height: 24px;
+  }
+
+  .scroll-cue__arrows span {
+    width: 11px;
+    height: 11px;
+  }
+
+  .scroll-cue__arrows span:last-child {
+    top: 8px;
+  }
+}
+
 .fullscreen-icon {
   display: grid;
   place-items: center;
