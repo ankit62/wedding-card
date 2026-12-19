@@ -332,36 +332,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const pageControls = document.querySelector(".page-controls");
-  const isAndroidDevice = /Android/i.test(navigator.userAgent);
-  const fullscreenSupported = typeof document.documentElement.requestFullscreen === "function";
+  const fullscreenToggle = document.getElementById("fullscreen-toggle");
+  const fullscreenTooltip = document.getElementById("fullscreen-tooltip");
 
-  if (isAndroidDevice && fullscreenSupported && pageControls) {
-    const fullscreenToggle = document.createElement("button");
-    fullscreenToggle.className = "page-control page-control--fullscreen";
-    fullscreenToggle.id = "fullscreen-toggle";
-    fullscreenToggle.type = "button";
-    fullscreenToggle.setAttribute("aria-label", "Enter fullscreen");
-    fullscreenToggle.setAttribute("aria-pressed", "false");
-    fullscreenToggle.title = "Enter fullscreen";
-    fullscreenToggle.innerHTML = `
-      <span class="fullscreen-icon fullscreen-icon--enter" aria-hidden="true">
-        <img src="assets/icon/full-screen.png" alt="" />
-      </span>
-      <span class="fullscreen-icon fullscreen-icon--exit" aria-hidden="true">
-        <img src="assets/icon/minimise.png" alt="" />
-      </span>
-    `;
-
-    const fullscreenTooltip = document.createElement("span");
-    fullscreenTooltip.className = "fullscreen-tooltip";
-    fullscreenTooltip.id = "fullscreen-tooltip";
-    fullscreenTooltip.setAttribute("role", "tooltip");
-    fullscreenTooltip.setAttribute("aria-hidden", "true");
-    fullscreenTooltip.textContent = "Enter fullscreen for the best experience";
-
-    pageControls.append(fullscreenToggle, fullscreenTooltip);
-
+  if (fullscreenToggle) {
     const updateFullscreenButton = () => {
       const isFullscreen = document.fullscreenElement !== null;
       fullscreenToggle.setAttribute("aria-pressed", String(isFullscreen));
@@ -376,8 +350,10 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         if (document.fullscreenElement) {
           await document.exitFullscreen();
-        } else {
+        } else if (typeof document.documentElement.requestFullscreen === "function") {
           await document.documentElement.requestFullscreen();
+        } else {
+          console.warn("Fullscreen mode is not supported on this device.");
         }
       } catch (error) {
         console.warn("Fullscreen mode could not start:", error);
