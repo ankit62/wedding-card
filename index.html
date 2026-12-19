@@ -10,6 +10,14 @@
 
     <meta name="theme-color" content="#f5eee5" />
 
+    <script>
+      (() => {
+        const iosDevice = /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        if (iosDevice) document.documentElement.classList.add("is-ios");
+      })();
+    </script>
+
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:url" content="https://somoshri-ankit-wedding-card.netlify.app/?preview=logo2" />
@@ -527,21 +535,6 @@
           <span aria-hidden="true">&#9835;</span>
         </button>
 
-        <button
-          class="page-control page-control--fullscreen"
-          id="fullscreen-toggle"
-          type="button"
-          aria-label="Enter fullscreen"
-          aria-pressed="false"
-          title="Enter fullscreen"
-        >
-          <span class="fullscreen-icon fullscreen-icon--enter" aria-hidden="true">
-            <img src="assets/icon/full-screen.png" alt="" />
-          </span>
-          <span class="fullscreen-icon fullscreen-icon--exit" aria-hidden="true">
-            <img src="assets/icon/minimise.png" alt="" />
-          </span>
-        </button>
       </div>
     </main>
   </body>

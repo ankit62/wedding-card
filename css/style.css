@@ -37,6 +37,12 @@ body {
   text-size-adjust: 100%;
 }
 
+[hidden],
+html.is-ios #fullscreen-toggle,
+html.is-ios #fullscreen-tooltip {
+  display: none !important;
+}
+
 .page-controls {
   position: fixed;
   z-index: 30;
@@ -47,6 +53,53 @@ body {
   align-items: center;
   gap: 10px;
   pointer-events: none;
+}
+
+.fullscreen-tooltip {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(74px, calc(env(safe-area-inset-bottom) + 74px));
+  z-index: 31;
+  width: max-content;
+  max-width: calc(100vw - 112px);
+  padding: 9px 12px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 6px;
+  color: #fff;
+  background: rgb(20 16 14 / 88%);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 24%);
+  backdrop-filter: blur(8px);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease,
+    transform 180ms ease;
+  pointer-events: none;
+}
+
+.fullscreen-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.fullscreen-tooltip.is-visible::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  background: rgb(20 16 14 / 88%);
+  border-right: 1px solid rgb(255 255 255 / 40%);
+  border-bottom: 1px solid rgb(255 255 255 / 40%);
+  transform: rotate(45deg);
 }
 
 .page-control {
