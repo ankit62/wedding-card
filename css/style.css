@@ -33,6 +33,134 @@ body {
   background: #000;
 }
 
+.page-controls {
+  position: fixed;
+  z-index: 30;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.page-control {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #fff;
+  background: rgb(20 16 14 / 72%);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+  backdrop-filter: blur(8px);
+  font-family: Georgia, serif;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fullscreen-icon {
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+
+.fullscreen-icon--exit {
+  display: none;
+}
+
+.fullscreen-icon--exit {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+
+.fullscreen-icon img {
+  display: block;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  filter: brightness(0) invert(1) drop-shadow(0 0 0.65px #fff);
+}
+
+.exit-corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+}
+
+.exit-corner--top-left {
+  top: 2px;
+  left: 2px;
+  border-top: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: translate(4px, 4px);
+}
+
+.exit-corner--top-right {
+  top: 2px;
+  right: 2px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translate(-4px, 4px);
+}
+
+.exit-corner--bottom-left {
+  bottom: 2px;
+  left: 2px;
+  border-bottom: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  transform: translate(4px, -4px);
+}
+
+.exit-corner--bottom-right {
+  right: 2px;
+  bottom: 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translate(-4px, -4px);
+}
+
+.page-control--fullscreen[aria-pressed="true"] .fullscreen-icon--enter {
+  display: none;
+}
+
+.page-control--fullscreen[aria-pressed="true"] .fullscreen-icon--exit {
+  display: grid;
+}
+
+.page-control--music {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.page-control--music[aria-pressed="true"] {
+  background: rgb(126 75 61 / 88%);
+}
+
+.page-control--music[aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+}
+
+.page-control:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
 /* ========================================
    INVITATION
 ======================================== */
@@ -887,4 +1015,44 @@ body {
 .hero--bodhu-boron .event-details__label,
 .hero--bodhu-boron .event-details__value {
   color: #174C3D;
+}
+
+.hero--bodhu-boron-night .event-title--wedding {
+  top: 8%;
+  right: 6%;
+  left: auto;
+  align-items: flex-end;
+  width: min(56%, 420px);
+  padding: 0;
+  text-align: right;
+}
+
+.hero--bodhu-boron-night .event-title,
+.hero--bodhu-boron-night .event-title * {
+  color: #fff;
+}
+
+.hero--bodhu-boron-night .event-title__heading,
+.hero--bodhu-boron-night .event-title__subtitle {
+  width: 100%;
+  text-align: center;
+}
+
+.hero--bodhu-boron-night .event-details,
+.hero--bodhu-boron-night .event-details__item {
+  align-items: flex-end;
+}
+
+.hero--bodhu-boron-night .event-details__item {
+  width: 100%;
+  text-align: right;
+}
+
+.hero--bodhu-boron-night .event-details__label {
+  width: 100%;
+  text-align: center;
+}
+
+.hero--bodhu-boron-night .event-details__value {
+  max-width: 100%;
 }

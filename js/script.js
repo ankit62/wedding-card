@@ -293,4 +293,72 @@ document.addEventListener("DOMContentLoaded", () => {
 
     videoObserver.observe(videoScene);
   }
+
+  const musicToggle = document.getElementById("music-toggle");
+  const backgroundMusic = document.getElementById("background-music");
+
+  if (musicToggle && backgroundMusic) {
+    backgroundMusic.loop = true;
+
+    musicToggle.addEventListener("click", async () => {
+      if (backgroundMusic.paused) {
+        try {
+          await backgroundMusic.play();
+        } catch (error) {
+          console.warn("Music playback could not start:", error);
+        }
+      } else {
+        backgroundMusic.pause();
+      }
+    });
+
+    backgroundMusic.addEventListener("play", () => {
+      musicToggle.setAttribute("aria-pressed", "true");
+      musicToggle.setAttribute("aria-label", "Pause music");
+      musicToggle.title = "Pause music";
+    });
+
+    backgroundMusic.addEventListener("pause", () => {
+      musicToggle.setAttribute("aria-pressed", "false");
+      musicToggle.setAttribute("aria-label", "Play music");
+      musicToggle.title = "Play music";
+    });
+
+    backgroundMusic.addEventListener("ended", () => {
+      backgroundMusic.currentTime = 0;
+      backgroundMusic.play().catch((error) => {
+        console.warn("Music loop could not restart:", error);
+      });
+    });
+  }
+
+  const fullscreenToggle = document.getElementById("fullscreen-toggle");
+
+  if (fullscreenToggle) {
+    const updateFullscreenButton = () => {
+      const isFullscreen = document.fullscreenElement !== null;
+      fullscreenToggle.setAttribute("aria-pressed", String(isFullscreen));
+      fullscreenToggle.setAttribute(
+        "aria-label",
+        isFullscreen ? "Exit fullscreen" : "Enter fullscreen"
+      );
+      fullscreenToggle.title = isFullscreen ? "Exit fullscreen" : "Enter fullscreen";
+    };
+
+    fullscreenToggle.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+        } else {
+          await document.documentElement.requestFullscreen();
+        }
+      } catch (error) {
+        console.warn("Fullscreen mode could not start:", error);
+      }
+      updateFullscreenButton();
+    });
+
+    document.addEventListener("fullscreenchange", updateFullscreenButton);
+    updateFullscreenButton();
+  }
 });
